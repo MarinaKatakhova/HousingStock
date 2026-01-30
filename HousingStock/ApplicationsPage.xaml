@@ -1,0 +1,100 @@
+﻿<Page x:Class="HousingStock.ApplicationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Заявки на ремонт"
+      Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель инструментов -->
+        <Border Grid.Row="0" 
+                Background="#F4E8D3" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddButton" 
+                        Content="Добавить заявку" 
+                        Width="140" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="AddButton_Click"
+                        ToolTip="Создать новую заявку на ремонт"/>
+
+                <Button x:Name="EditButton" 
+                        Content="Редактировать" 
+                        Width="120" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="EditButton_Click"
+                        ToolTip="Редактировать выбранную заявку"/>
+
+                <Button x:Name="DeleteButton" 
+                        Content="Удалить" 
+                        Background="#E74C3C"
+                        Width="100" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="DeleteButton_Click"
+                        ToolTip="Удалить выбранную заявку"/>
+
+                <Button x:Name="RefreshButton" 
+                        Content="Обновить" 
+                        Width="100" 
+                        Height="35"
+                        Margin="0,0,20,0"
+                        Click="RefreshButton_Click"
+                        ToolTip="Обновить список заявок"/>
+
+                <TextBlock Text="Фильтр по статусу:" 
+                          VerticalAlignment="Center"
+                          Margin="0,0,5,0"/>
+
+                <ComboBox x:Name="StatusFilter" 
+                         Width="120" 
+                         Height="30"
+                         SelectedIndex="0"
+                         SelectionChanged="StatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="Все"/>
+                    <ComboBoxItem Content="Открыта"/>
+                    <ComboBoxItem Content="В работе"/>
+                    <ComboBoxItem Content="Завершена"/>
+                    <ComboBoxItem Content="Отменена"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Список заявок -->
+        <ListView x:Name="ApplicationsList" 
+                 Grid.Row="1" 
+                 Margin="10"
+                 SelectionMode="Single"
+                 MouseDoubleClick="ApplicationsList_MouseDoubleClick">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="ID" Width="50" DisplayMemberBinding="{Binding Id}"/>
+                    <GridViewColumn Header="Адрес" Width="200" DisplayMemberBinding="{Binding Address}"/>
+                    <GridViewColumn Header="Заявитель" Width="150" DisplayMemberBinding="{Binding ApplicantName}"/>
+                    <GridViewColumn Header="Телефон" Width="120" DisplayMemberBinding="{Binding Phone}"/>
+                    <GridViewColumn Header="Описание" Width="250" DisplayMemberBinding="{Binding Description}"/>
+                    <GridViewColumn Header="Ответственный" Width="150" DisplayMemberBinding="{Binding Responsible}"/>
+                    <GridViewColumn Header="Статус" Width="100" DisplayMemberBinding="{Binding Status}"/>
+                    <GridViewColumn Header="Дата создания" Width="120" 
+                                   DisplayMemberBinding="{Binding CreateDate, StringFormat='dd.MM.yyyy HH:mm'}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Border Grid.Row="2" 
+                Background="#E0E0E0" 
+                Height="30">
+            <TextBlock x:Name="StatusText" 
+                      Text="Загружено заявок: 0" 
+                      VerticalAlignment="Center"
+                      Margin="10,0,0,0"/>
+        </Border>
+    </Grid>
+</Page>

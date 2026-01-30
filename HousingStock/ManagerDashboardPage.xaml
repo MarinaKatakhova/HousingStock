@@ -1,0 +1,265 @@
+﻿<Page x:Class="HousingStock.ManagerDashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Дашборд руководителя"
+      Background="{StaticResource PrimaryBrush}">
+
+    <Page.Resources>
+        <ResourceDictionary Source="Styles.xaml"/>
+    </Page.Resources>
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <!-- Заголовок -->
+                <TextBlock Text="Дашборд руководителя" 
+                          Style="{StaticResource HeaderTextBlock}"
+                          Margin="0,0,0,20"/>
+
+                <!-- Финансовые показатели -->
+                <Border Background="{StaticResource SecondaryBrush}" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Финансовые показатели" 
+                                  Style="{StaticResource SubheaderTextBlock}"
+                                  Margin="0,0,0,15"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Месячный доход -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="Месячный доход" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="MonthlyIncomeText" 
+                                          Text="0 руб." 
+                                          FontSize="24" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"
+                                          Foreground="{StaticResource SuccessBrush}"/>
+                            </StackPanel>
+
+                            <!-- Месячные расходы -->
+                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                <TextBlock Text="Месячные расходы" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="MonthlyExpensesText" 
+                                          Text="0 руб." 
+                                          FontSize="24" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"
+                                          Foreground="{StaticResource ErrorBrush}"/>
+                            </StackPanel>
+
+                            <!-- Чистая прибыль -->
+                            <StackPanel Grid.Column="2" Margin="0,0,20,0">
+                                <TextBlock Text="Чистая прибыль" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="NetProfitText" 
+                                          Text="0 руб." 
+                                          FontSize="24" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"/>
+                            </StackPanel>
+
+                            <!-- Рентабельность -->
+                            <StackPanel Grid.Column="3">
+                                <TextBlock Text="Рентабельность" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="ProfitabilityText" 
+                                          Text="0%" 
+                                          FontSize="24" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"
+                                          Foreground="{StaticResource SuccessBrush}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Эффективность -->
+                <Border Background="{StaticResource SecondaryBrush}" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Эффективность компании" 
+                                  Style="{StaticResource SubheaderTextBlock}"
+                                  Margin="0,0,0,15"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Прибыль от ресурсов -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="Прибыль от ресурсов" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="ResourceProfitText" 
+                                          Text="0 руб." 
+                                          FontSize="20" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"/>
+                            </StackPanel>
+
+                            <!-- Затраты на ресурсы -->
+                            <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                                <TextBlock Text="Затраты на ресурсы" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="ResourceCostsText" 
+                                          Text="0 руб." 
+                                          FontSize="20" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"/>
+                            </StackPanel>
+
+                            <!-- Рентабельность ресурсов -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Рентабельность ресурсов" 
+                                          Style="{StaticResource LabelTextBlock}"/>
+                                <TextBlock x:Name="ResourceProfitabilityText" 
+                                          Text="0%" 
+                                          FontSize="20" 
+                                          FontWeight="Bold"
+                                          FontFamily="Segoe UI"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Мониторинг -->
+                <Border Background="{StaticResource SecondaryBrush}" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Персонал -->
+                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                                <TextBlock Text="Персонал" 
+                                          Style="{StaticResource SubheaderTextBlock}"
+                                          Margin="0,0,0,10"/>
+
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="Всего сотрудников:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="TotalStaffText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="Активных:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="ActiveStaffText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Средний стаж:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="AvgExperienceText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Задачи -->
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Задачи" 
+                                          Style="{StaticResource SubheaderTextBlock}"
+                                          Margin="0,0,0,10"/>
+
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="Всего задач:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="TotalTasksText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                        <TextBlock Text="В работе:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="InProgressTasksText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Завершено:" Width="150"
+                                                  Style="{StaticResource LabelTextBlock}"/>
+                                        <TextBlock x:Name="CompletedTasksText" 
+                                                  Style="{StaticResource BodyTextBlock}"
+                                                  FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Действия -->
+                <Border Background="{StaticResource SecondaryBrush}" 
+                        CornerRadius="8" 
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Быстрые действия" 
+                                  Style="{StaticResource SubheaderTextBlock}"
+                                  Margin="0,0,0,15"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0" 
+                                    Content="👥 Управление персоналом" 
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="45" 
+                                    Margin="0,0,10,0"
+                                    Click="ManageStaffButton_Click"/>
+
+                            <Button Grid.Column="1" 
+                                    Content="📅 Планирование работ" 
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="45" 
+                                    Margin="10,0,10,0"
+                                    Click="PlanWorkButton_Click"/>
+
+                            <Button Grid.Column="2" 
+                                    Content="📊 Аналитический отчет" 
+                                    Style="{StaticResource PrimaryButton}"
+                                    Height="45" 
+                                    Margin="10,0,0,0"
+                                    Click="AnalyticalReportButton_Click"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

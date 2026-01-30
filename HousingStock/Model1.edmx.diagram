@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7630878bd6e14022b33851e597a40a43" Name="Diagram1">
+        <EntityTypeShape EntityType="Housing_stockModel.Apartment" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Applications" Width="1.5" PointX="10" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Debt" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Employees" Width="1.5" PointX="5.25" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Owners" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Partners" Width="1.5" PointX="7.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Payment" Width="1.5" PointX="5.25" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Roles" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.ServiceCategories" Width="1.5" PointX="7.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.sysdiagrams" Width="1.5" PointX="9.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Housing_stockModel.Users" Width="1.5" PointX="3" PointY="7" IsExpanded="true" />
+        <AssociationConnector Association="Housing_stockModel.FK_Owners_Apartment" ManuallyRouted="false" />
+        <AssociationConnector Association="Housing_stockModel.FK_Applications_ServiceCategories" ManuallyRouted="false" />
+        <AssociationConnector Association="Housing_stockModel.FK_Debt_Owners" ManuallyRouted="false" />
+        <AssociationConnector Association="Housing_stockModel.FK_Employees_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Housing_stockModel.FK_Payment_Owners" ManuallyRouted="false" />
+        <AssociationConnector Association="Housing_stockModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

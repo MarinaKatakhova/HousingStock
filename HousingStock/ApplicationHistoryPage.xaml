@@ -1,0 +1,161 @@
+﻿<Page x:Class="HousingStock.ApplicationHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="История выполнения заявок"
+      Background="{StaticResource PrimaryBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource AccentBrush}" 
+                Padding="15">
+            <TextBlock Text="История выполнения заявок" 
+                      FontSize="22" 
+                      FontWeight="Bold" 
+                      Foreground="White"
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Панель фильтров -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource SecondaryBrush}" 
+                Padding="10"
+                Margin="0,0,0,10">
+            <StackPanel>
+                <!-- Выбор типа отчета -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Тип отчета:" 
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="ReportTypeCombo" 
+                             Width="180" 
+                             Height="30"
+                             SelectedIndex="0"
+                             IsEditable="False"
+                             IsTextSearchEnabled="True"
+                             SelectionChanged="ReportTypeCombo_SelectionChanged">
+                        <ComboBoxItem Content="Все заявки"/>
+                        <ComboBoxItem Content="По исполнителям"/>
+                        <ComboBoxItem Content="По адресам"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Поле поиска для исполнителей -->
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Left"
+                           x:Name="EmployeeSearchPanel"
+                           Visibility="Collapsed"
+                           Margin="0,5,0,0">
+                    <TextBlock Text="Исполнитель:" 
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="EmployeeCombo" 
+                             Width="200" 
+                             Height="30"
+                             IsEditable="False"
+                             IsTextSearchEnabled="True"/>
+
+                    <Button x:Name="ShowEmployeeHistoryButton" 
+                            Content="Показать" 
+                            Style="{StaticResource PrimaryButton}"
+                            Width="95"
+                            Height="36"
+                            Margin="10,0,0,0"
+                            Click="ShowEmployeeHistoryButton_Click"/>
+                </StackPanel>
+
+                <!-- Поле поиска для адресов -->
+                <StackPanel Orientation="Horizontal" 
+                           HorizontalAlignment="Left"
+                           x:Name="AddressSearchPanel"
+                           Visibility="Collapsed"
+                           Margin="0,5,0,0">
+                    <TextBlock Text="Адрес:" 
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <TextBox x:Name="AddressSearchBox" 
+                            Width="200" 
+                            Height="30"
+                            Padding="5"
+                            KeyDown="AddressSearchBox_KeyDown"/>
+
+                    <Button x:Name="ShowAddressHistoryButton" 
+                            Content="Показать" 
+                            Style="{StaticResource PrimaryButton}"
+                            Width="95"
+                            Height="36"
+                            Margin="10,0,0,0"
+                            Click="ShowAddressHistoryButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Список истории -->
+        <Grid Grid.Row="2" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Основной список -->
+            <ListView x:Name="HistoryList" 
+                     Grid.Row="0"
+                     BorderThickness="1"
+                     BorderBrush="{StaticResource BorderBrush}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="ID" Width="50" DisplayMemberBinding="{Binding ApplicationID}"/>
+                        <GridViewColumn Header="Адрес" Width="180" DisplayMemberBinding="{Binding Address}"/>
+                        <GridViewColumn Header="Заявитель" Width="120" DisplayMemberBinding="{Binding ApplicantName}"/>
+                        <GridViewColumn Header="Телефон" Width="100" DisplayMemberBinding="{Binding Phone}"/>
+                        <GridViewColumn Header="Статус" Width="80" DisplayMemberBinding="{Binding Status}"/>
+                        <GridViewColumn Header="Исполнитель" Width="120" DisplayMemberBinding="{Binding EmployeeName}"/>
+                        <GridViewColumn Header="Дата создания" Width="100" 
+                                       DisplayMemberBinding="{Binding CreateDate, StringFormat='dd.MM.yyyy'}"/>
+                        <GridViewColumn Header="Дата завершения" Width="100" 
+                                       DisplayMemberBinding="{Binding CompleteDate, StringFormat='dd.MM.yyyy'}"/>
+                        <GridViewColumn Header="Дней" Width="50" DisplayMemberBinding="{Binding DaysToComplete}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <!-- Панель статуса с кнопкой обновить -->
+            <Border Grid.Row="1" 
+                    Background="{StaticResource SecondaryBrush}" 
+                    Height="45"
+                    Margin="0,10,0,0"
+                    CornerRadius="5"
+                    Padding="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock x:Name="StatusText" 
+                              Text="Загружено заявок: 0" 
+                              VerticalAlignment="Center"
+                              FontSize="13"
+                              Grid.Column="0"/>
+
+                    <Button Content="🔄 Обновить" 
+                            Style="{StaticResource PrimaryButton}"
+                            Width="120"
+                            Height="35"
+                            Grid.Column="1"
+                            FontWeight="SemiBold"
+                            Click="RefreshButton_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

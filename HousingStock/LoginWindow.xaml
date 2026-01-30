@@ -1,0 +1,126 @@
+﻿<Window x:Class="HousingStock.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация - Управляющая компания" 
+        Height="550" 
+        Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Icon="Resources/icon.ico">
+
+    <Window.Resources>
+        <ResourceDictionary Source="Styles.xaml"/>
+    </Window.Resources>
+
+    <Grid Background="{StaticResource PrimaryBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1.5*"/>
+            <RowDefinition Height="2.5*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхний блок с логотипом -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource SecondaryBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="1" 
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center">
+                    <Image Source="Resources/logo.png" 
+                           Height="80" 
+                           Width="80"
+                           Margin="0,0,0,15"/>
+                    <TextBlock Text="Управляющая компания" 
+                               Style="{StaticResource HeaderTextBlock}"
+                               HorizontalAlignment="Center"
+                               Margin="0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="2"
+                          Text="Авторизация в системе" 
+                          FontSize="16" 
+                          HorizontalAlignment="Center"
+                          Foreground="{StaticResource LightTextBrush}"
+                          Margin="0,10,0,30"/>
+            </Grid>
+        </Border>
+
+        <!-- Нижний блок с формой авторизации -->
+        <Border Grid.Row="1" 
+                Background="{StaticResource PrimaryBrush}" 
+                Margin="40,0,40,40"
+                CornerRadius="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Отступ сверху -->
+                <Rectangle Grid.Row="0" Height="20" Fill="Transparent"/>
+
+                <!-- Логин -->
+                <StackPanel Grid.Row="1" Margin="30,0,30,15">
+                    <Label Content="Логин" 
+                           Style="{StaticResource LabelStyle}"
+                           Margin="0,0,0,8"/>
+                    <TextBox x:Name="LoginTextBox" 
+                             Style="{StaticResource TextBoxStyle}"
+                             KeyDown="LoginTextBox_KeyDown"/>
+                </StackPanel>
+
+                <!-- Пароль -->
+                <StackPanel Grid.Row="2" Margin="30,0,30,15">
+                    <Label Content="Пароль" 
+                           Style="{StaticResource LabelStyle}"
+                           Margin="0,0,0,8"/>
+                    <PasswordBox x:Name="PasswordBox" 
+                                 Style="{StaticResource PasswordBoxStyle}"
+                                 KeyDown="PasswordBox_KeyDown"/>
+                </StackPanel>
+
+                <!-- Сообщение об ошибке -->
+                <Border Grid.Row="3" 
+                        Margin="30,5,30,15"
+                        Visibility="Collapsed"
+                        x:Name="ErrorBorder"
+                        Background="#FFF5F5"
+                        CornerRadius="4">
+                    <TextBlock x:Name="ErrorText" 
+                               Text="" 
+                               Foreground="{StaticResource ErrorBrush}"
+                               TextWrapping="Wrap"
+                               FontSize="13"
+                               Margin="10"/>
+                </Border>
+
+                <!-- Пробел вместо тестовых кнопок -->
+                <Rectangle Grid.Row="4" Height="40" Fill="Transparent"/>
+
+                <!-- Кнопка входа -->
+                <Border Grid.Row="5" 
+                        VerticalAlignment="Bottom"
+                        Margin="30,0,30,30">
+                    <Button x:Name="LoginButton" 
+                            Content="Войти" 
+                            Style="{StaticResource PrimaryButton}"
+                            Click="LoginButton_Click"
+                            Height="45"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            HorizontalAlignment="Stretch"/>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

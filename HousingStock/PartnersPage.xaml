@@ -1,0 +1,99 @@
+﻿<Page x:Class="HousingStock.PartnersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление партнерами"
+      Background="{StaticResource PrimaryBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель инструментов -->
+        <Border Grid.Row="0" 
+                Background="{StaticResource SecondaryBrush}" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddButton" 
+                        Content="Добавить партнера" 
+                        Style="{StaticResource PrimaryButton}"
+                        Width="171" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="AddButton_Click"
+                        ToolTip="Добавить нового партнера"/>
+
+                <Button x:Name="EditButton" 
+                        Content="Редактировать" 
+                        Style="{StaticResource PrimaryButton}"
+                        Width="148" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="EditButton_Click"
+                        ToolTip="Редактировать выбранного партнера"/>
+
+                <Button x:Name="DeleteButton" 
+                        Content="Удалить" 
+                        Style="{StaticResource DangerButton}"
+                        Width="100" 
+                        Height="35"
+                        Margin="0,0,10,0"
+                        Click="DeleteButton_Click"
+                        ToolTip="Удалить выбранного партнера"/>
+                <Button x:Name="RefreshButton" 
+                        Content="Обновить" 
+                        Style="{StaticResource PrimaryButton}"
+                        Width="108" 
+                        Height="35"
+                        Click="RefreshButton_Click"
+                        ToolTip="Обновить список партнеров"/>
+
+                <TextBlock Text="Фильтр по статусу:" 
+                          VerticalAlignment="Center"
+                          Margin="0,0,5,0"/>
+                <ComboBox x:Name="StatusFilter" 
+                         Width="154" 
+                         Height="30"
+                         SelectedIndex="0"
+                         SelectionChanged="StatusFilter_SelectionChanged">
+                    <ComboBoxItem Content="Все"/>
+                    <ComboBoxItem Content="Активен"/>
+                    <ComboBoxItem Content="Неактивен"/>
+                    <ComboBoxItem Content="Приостановлен"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Список партнеров -->
+        <ListView x:Name="PartnersList" 
+                 Grid.Row="1" 
+                 Margin="10"
+                 SelectionMode="Single"
+                 MouseDoubleClick="PartnersList_MouseDoubleClick">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Название" Width="250" DisplayMemberBinding="{Binding PartnerName}"/>
+                    <GridViewColumn Header="Контактное лицо" Width="150" DisplayMemberBinding="{Binding ContactPerson}"/>
+                    <GridViewColumn Header="Телефон" Width="120" DisplayMemberBinding="{Binding Phone}"/>
+                    <GridViewColumn Header="Email" Width="180" DisplayMemberBinding="{Binding Email}"/>
+                    <GridViewColumn Header="Услуги" Width="250" DisplayMemberBinding="{Binding Services}"/>
+                    <GridViewColumn Header="Номер договора" Width="120" DisplayMemberBinding="{Binding ContractNumber}"/>
+                    <GridViewColumn Header="Дата договора" Width="120" 
+                                   DisplayMemberBinding="{Binding ContractDate, StringFormat='dd.MM.yyyy'}"/>
+                    <GridViewColumn Header="Статус" Width="100" DisplayMemberBinding="{Binding Status}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Border Grid.Row="2" 
+                Background="{StaticResource BorderBrush}" 
+                Height="30">
+            <TextBlock x:Name="StatusText" 
+                      Text="Загружено партнеров: 0" 
+                      VerticalAlignment="Center"
+                      Margin="10,0,0,0"/>
+        </Border>
+    </Grid>
+</Page>

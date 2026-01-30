@@ -1,0 +1,229 @@
+﻿<Page x:Class="HousingStock.FinancialReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Финансовые отчеты"
+      Background="White">
+
+    <Page.Resources>
+        <ResourceDictionary Source="Styles.xaml"/>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" 
+                Background="#67BA80" 
+                Padding="15">
+            <TextBlock Text="Финансовые отчеты" 
+                      FontSize="22" 
+                      FontWeight="Bold" 
+                      Foreground="White"
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Контент -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая колонка - Статистика -->
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <Border Background="#F4E8D3" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Финансовая статистика" 
+                                  FontSize="18" 
+                                  FontWeight="Bold" 
+                                  Margin="0,0,0,15"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Месячный доход:" Width="180"/>
+                            <TextBlock x:Name="MonthlyIncomeText" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#27AE60"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Месячные расходы:" Width="180"/>
+                            <TextBlock x:Name="MonthlyExpensesText" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#E74C3C"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Чистая прибыль:" Width="180"/>
+                            <TextBlock x:Name="NetProfitText" 
+                                      FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Рентабельность:" Width="180"/>
+                            <TextBlock x:Name="ProfitabilityText" 
+                                      FontWeight="SemiBold"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Общая задолженность:" Width="180"/>
+                            <TextBlock x:Name="TotalDebtText" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#E74C3C"/>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Собрано платежей:" Width="180"/>
+                            <TextBlock x:Name="CollectedPaymentsText" 
+                                      FontWeight="SemiBold"
+                                      Foreground="#27AE60"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#F4E8D3" 
+                        CornerRadius="8" 
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Быстрые отчеты" 
+                                  FontSize="18" 
+                                  FontWeight="Bold" 
+                                  Margin="0,0,0,15"/>
+
+                        <Button x:Name="GenerateMonthlyReportButton"
+                                Content="📅 Ежемесячный отчет"
+                                Background="#67BA80"
+                                Foreground="White"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Height="45"
+                                Margin="0,0,0,10"
+                                Click="GenerateMonthlyReportButton_Click"/>
+
+                        <Button x:Name="GenerateQuarterlyReportButton"
+                                Content="📊 Квартальный отчет"
+                                Background="#67BA80"
+                                Foreground="White"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Height="45"
+                                Margin="0,0,0,10"
+                                Click="GenerateQuarterlyReportButton_Click"/>
+
+                        <Button x:Name="GenerateAnnualReportButton"
+                                Content="📈 Годовой отчет"
+                                Background="#67BA80"
+                                Foreground="White"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Height="45"
+                                Margin="0,0,0,10"
+                                Click="GenerateAnnualReportButton_Click"/>
+
+                        <Button x:Name="ExportToExcelButton"
+                                Content="💾 Экспорт в Excel"
+                                Background="#67BA80"
+                                Foreground="White"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Height="45"
+                                Click="ExportToExcelButton_Click"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Правая колонка - Платежи -->
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <Border Background="#F4E8D3" 
+                        CornerRadius="8" 
+                        Padding="20" 
+                        Margin="0,0,0,20">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="Недавние платежи" 
+                                      FontSize="18" 
+                                      FontWeight="Bold" 
+                                      Grid.Column="0"/>
+
+                            <Button x:Name="RefreshButton"
+                                    Content="🔄 Обновить" 
+                                    Background="Transparent"
+                                    Foreground="#67BA80"
+                                    BorderBrush="#67BA80"
+                                    BorderThickness="1"
+                                    Height="35" 
+                                    Width="100"
+                                    Grid.Column="1"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Click="RefreshButton_Click"/>
+                        </Grid>
+
+                        <ListView x:Name="RecentPaymentsList" 
+                                 Height="250" 
+                                 Margin="0,15,0,0"
+                                 BorderThickness="1"
+                                 BorderBrush="#CCCCCC">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Дата" Width="120" 
+                                                   DisplayMemberBinding="{Binding PaymentDate, StringFormat=dd.MM.yyyy}"/>
+                                    <GridViewColumn Header="Владелец" Width="150" 
+                                                   DisplayMemberBinding="{Binding OwnerName}"/>
+                                    <GridViewColumn Header="Период" Width="100" 
+                                                   DisplayMemberBinding="{Binding Period}"/>
+                                    <GridViewColumn Header="Начислено" Width="100" 
+                                                   DisplayMemberBinding="{Binding Accrued, StringFormat=N2}"/>
+                                    <GridViewColumn Header="Оплачено" Width="100" 
+                                                   DisplayMemberBinding="{Binding Paid, StringFormat=N2}"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#F4E8D3" 
+                        CornerRadius="8" 
+                        Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Должники" 
+                                  FontSize="18" 
+                                  FontWeight="Bold" 
+                                  Margin="0,0,0,15"/>
+
+                        <ListView x:Name="DebtorsList" 
+                                 Height="200"
+                                 BorderThickness="1"
+                                 BorderBrush="#CCCCCC">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Владелец" Width="150" DisplayMemberBinding="{Binding OwnerName}"/>
+                                    <GridViewColumn Header="Задолженность" Width="120" 
+                                                   DisplayMemberBinding="{Binding TotalDebt, StringFormat=N2}"/>
+                                    <GridViewColumn Header="Вода" Width="80" 
+                                                   DisplayMemberBinding="{Binding WaterDebt, StringFormat=N2}"/>
+                                    <GridViewColumn Header="Электричество" Width="100" 
+                                                   DisplayMemberBinding="{Binding ElectricityDebt, StringFormat=N2}"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
